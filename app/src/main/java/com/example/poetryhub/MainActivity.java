@@ -2,10 +2,13 @@ package com.example.poetryhub;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.Window;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import androidx.core.view.WindowCompat;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -15,6 +18,15 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        Window window = getWindow();
+        int stone50 = Color.rgb(250, 250, 249); // Corrisponde a bg-stone-50 di Tailwind
+        window.setStatusBarColor(stone50);
+        window.setNavigationBarColor(stone50);
+
+        // Assicura che le icone della barra di stato e di navigazione siano scure
+        WindowCompat.getInsetsController(window, window.getDecorView()).setAppearanceLightStatusBars(true);
+        WindowCompat.getInsetsController(window, window.getDecorView()).setAppearanceLightNavigationBars(true);
 
         webView = findViewById(R.id.webView);
 
